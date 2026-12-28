@@ -21,7 +21,7 @@ if [[ "${1:-}" == "--background" ]]; then
     echo "Training is already running with PID $(cat "$PID_FILE")"
     exit 0
   fi
-  nohup caffeinate -dimsu "$0" --run "$@" </dev/null >> "$LOG_FILE" 2>&1 &
+  nohup caffeinate -dimsu "$0" --run "$@" </dev/null >/dev/null 2>&1 &
   background_pid=$!
   disown "$background_pid" 2>/dev/null || true
   echo "$background_pid" > "$PID_FILE"
@@ -56,8 +56,8 @@ else
   WANDB_PID=""
 fi
 
-set +e
-.venv/bin/lerobot-train \
+command=(
+  .venv/bin/lerobot-train \
   --dataset.repo_id=lerobot/pusht \
   --policy.type=act \
   --policy.device=mps \
@@ -71,8 +71,15 @@ set +e
   --log_freq=100 \
   --save_freq=2000 \
   --policy.push_to_hub=false \
-  --trackio.enable=false \
-  "${RESUME_ARGS[@]}" "$@"
+  --trackio.enable=false
+)
+if ((${#RESUME_ARGS[@]})); then
+  command+=("${RESUME_ARGS[@]}")
+fi
+command+=("$@")
+
+set +e
+"${command[@]}"
 status=$?
 set -e
 

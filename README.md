@@ -139,7 +139,7 @@ The evaluator writes [`results/learning_curve.csv`](results/learning_curve.csv).
 
 ### Track A: overnight ACT on MPS
 
-The 20-step probe passed at `batch_size=32` on MPS, so the overnight script uses batch 32, temporal ensembling (`coeff=0.01`, `n_action_steps=1`), and a conservative 40,000-step target. At the measured warm-up rate this is approximately an eight-hour run; checkpoints are saved every 2,000 steps and the script resumes from the latest checkpoint after interruption. It uses the local log by default. If `WANDB_API_KEY` is exported and the W&B client is installed, it mirrors training loss to W&B; `eval_checkpoints.py` mirrors checkpoint reward metrics when the same key is present.
+The 20-step probe passed at `batch_size=32` on MPS, and the exact temporal-ensemble configuration also passed. The overnight script uses batch 32, temporal ensembling (`coeff=0.01`, `n_action_steps=1`), and a conservative 60,000-step target; the measured steady-state rate is about 2.8 steps/sec, or roughly six hours with margin for slowdown and checkpoint overhead. Checkpoints are saved every 2,000 steps and the script resumes from the latest checkpoint after interruption. It uses the local log by default. If `WANDB_API_KEY` is exported and the W&B client is installed, it mirrors training loss to W&B; `eval_checkpoints.py` mirrors checkpoint reward metrics when the same key is present.
 
 Start and monitor it:
 

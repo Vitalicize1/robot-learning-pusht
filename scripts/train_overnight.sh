@@ -8,7 +8,7 @@ export PYTHONPATH="$PROJECT_ROOT/vendor/lerobot/src:${PYTHONPATH:-}"
 OUTPUT_DIR="${OUTPUT_DIR:-outputs/train/act_pusht_overnight}"
 LOG_DIR="${LOG_DIR:-logs}"
 LOG_FILE="${LOG_FILE:-$LOG_DIR/act_overnight_training.log}"
-TOTAL_STEPS="${TOTAL_STEPS:-40000}"
+TOTAL_STEPS="${TOTAL_STEPS:-60000}"
 BATCH_SIZE="${BATCH_SIZE:-32}"
 WANDB_STOP_FILE="$LOG_DIR/act_overnight_wandb.stop"
 

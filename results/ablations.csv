@@ -1,0 +1,5 @@
+ablation,setting,steps,episodes,successes,success_rate_percent,avg_sum_reward,device
+baseline_5k,"chunk_size=100, n_action_steps=100, batch_size=4, no ensemble",5000,20,0,0.0,12.432151497900486,mps train / cpu eval
+temporal_ensemble,"temporal_ensemble coeff=0.01, n_action_steps=1, chunk_size=100",5000,20,0,0.0,23.30279395603575,mps train / cpu eval
+chunk50,"chunk_size=50, n_action_steps=50",5000,20,0,0.0,20.173989694169723,mps train / cpu eval
+batch8,batch_size=8,5000,20,0,0.0,18.90071384459734,mps train / cpu eval

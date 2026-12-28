@@ -87,6 +87,25 @@ The success-rate chart includes the pretrained Diffusion result as a dashed 80% 
 
 Open [`notebooks/train_pusht_colab.ipynb`](notebooks/train_pusht_colab.ipynb) in Colab, select a free GPU runtime, and run the cells. It installs current LeRobot, trains ACT for 5,000 steps, saves checkpoints, and evaluates the final checkpoint on PushT.
 
+## What went wrong and what I tried
+
+Five matched-seed rollouts are shown in [`assets/failure_analysis_side_by_side.mp4`](assets/failure_analysis_side_by_side.mp4), with ACT on the left and pretrained Diffusion on the right. ACT generally moves the blue agent toward the T, but it usually stops with the T still displaced from the green goal; in the closest case it contacts the target but leaves the T at the wrong rotation. Diffusion reached and aligned the target on 4/5 of these seeds, while ACT reached 0/5, so the main observed problem is weak long-horizon closed-loop correction rather than a simple failure to move.
+
+The 15,000-step ACT checkpoint uses the dataset's saved MEAN_STD statistics for all visual, state, and action features. Its inputs are exactly `observation.image` and `observation.state`, and its output is the 2-D `action`; the saved statistics cover 25,650 frames, with 3-channel image statistics and 2-D state/action statistics. `chunk_size=100`, `n_action_steps=100`, and no temporal ensembling are valid for this LeRobot version; temporal ensembling requires `n_action_steps=1`, which was tested below.
+
+Three 5,000-step MPS ablations were trained and evaluated on seeds 1000–1019. The baseline row is the original 5,000-step long-run checkpoint evaluated on the same seeds.
+
+| Run | Change | Success | Average sum reward |
+|---|---|---:|---:|
+| Baseline | chunk 100 / action steps 100 / batch 4 | 0% (0/20) | 12.43 |
+| Temporal ensemble | coeff 0.01 / action steps 1 | 0% (0/20) | **23.30** |
+| Smaller chunk | chunk 50 / action steps 50 | 0% (0/20) | 20.17 |
+| Larger batch | batch size 8 | 0% (0/20) | 18.90 |
+
+![ACT ablation results](assets/ablation_results.png)
+
+None of the tested settings produced a success on 20 seeds, so there was no defensible “clearly helpful” fix to extend for another 20,000 steps. Temporal ensembling improved average reward the most, but it still did not solve target placement or rotation. The normalization, observation keys, and ACT chunk settings were internally consistent, so the likely next experiments are dataset/augmentation changes, more demonstrations, or a policy/configuration change rather than another blind overnight run. These 20-episode results are small-sample diagnostics, not evidence that any setting is definitively better.
+
 ## Long ACT run
 
 A 50-step MPS timing test took 21.4 seconds including startup; steady-state throughput was about 9.8 steps/second. The selected 20,000-step run was estimated at roughly 35–45 minutes and completed in about 50 minutes on MPS, with checkpoints every 1,000 steps. `train_long.sh` uses MPS when available, falls back to CPU at 5,000 steps if MPS fails, resumes from the latest checkpoint, and uses `caffeinate` in background mode.

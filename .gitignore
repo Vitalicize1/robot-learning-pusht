@@ -4,6 +4,7 @@ vendor/
 outputs/
 results/*
 !results/learning_curve.csv
+!results/ablations.csv
 logs/
 timing_50.log
 outputs/timing_act_50/

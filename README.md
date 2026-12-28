@@ -63,13 +63,25 @@ Both policies used the same 10 seeds (1000–1009) and the same PushT environmen
 |---|---:|---|---:|---:|
 | `lerobot/diffusion_pusht` | pretrained | CPU | **80% (8/10)** | 78.77 |
 | Short ACT checkpoint | 100 steps | MPS | **0% (0/10)** | 6.64 |
+| Long ACT checkpoint | 15,000 steps | MPS train / CPU eval | **2% (1/50)** | 27.63 |
 
-The short ACT result is a sanity-check baseline, not a converged policy. Its loss was logged every 10 steps in [`training.log`](training.log), ending at 4.253; train longer in Colab before drawing a model-quality conclusion.
+The 100-step ACT result is a sanity-check baseline, not a converged policy. After 15,000 MPS training steps, ACT reached one success in the fixed 50-seed evaluation, and its average reward increased to 27.63, but the success rate remains very low. The pretrained Diffusion policy is still much stronger at 80% (8/10), reflecting both its different policy family and pretrained starting point. The long-run curve is noisy and near zero, so these results call for more data, tuning, or longer training rather than a claim of convergence.
+
+### Learning curves
+
+![ACT training loss](assets/training_loss.png)
+
+![PushT success rate](assets/success_rate_curve.png)
+
+The success-rate chart includes the pretrained Diffusion result as a dashed 80% reference line. The long-run ACT checkpoint was selected from the 50-seed curve by highest success rate, breaking the 13,000/15,000-step tie with average reward.
 
 ## Rollout videos
 
 - [Pretrained Diffusion PushT rollout](assets/videos/pretrained_pusht_env0.mp4)
 - [Short ACT PushT rollout](assets/videos/act_short_pusht_env0.mp4)
+- [Best-checkpoint ACT PushT rollout, 15,000 steps](assets/videos/act_long_best_pusht.mp4)
+
+<video controls src="assets/videos/act_long_best_pusht.mp4" width="384"></video>
 
 ## Google Colab
 
@@ -77,7 +89,7 @@ Open [`notebooks/train_pusht_colab.ipynb`](notebooks/train_pusht_colab.ipynb) in
 
 ## Long ACT run
 
-A 50-step MPS timing test took 21.4 seconds including startup; steady-state throughput was about 9.8 steps/second. The selected 20,000-step run is therefore estimated at roughly 35–45 minutes, with checkpoints every 1,000 steps. `train_long.sh` uses MPS when available, falls back to CPU at 5,000 steps if MPS fails, resumes from the latest checkpoint, and uses `caffeinate` in background mode.
+A 50-step MPS timing test took 21.4 seconds including startup; steady-state throughput was about 9.8 steps/second. The selected 20,000-step run was estimated at roughly 35–45 minutes and completed in about 50 minutes on MPS, with checkpoints every 1,000 steps. `train_long.sh` uses MPS when available, falls back to CPU at 5,000 steps if MPS fails, resumes from the latest checkpoint, and uses `caffeinate` in background mode.
 
 Start it safely in a Terminal window:
 
@@ -102,7 +114,7 @@ PYTHONPATH="$(pwd)/vendor/lerobot/src:${PYTHONPATH:-}" \
 .venv/bin/python scripts/plot_results.py
 ```
 
-The evaluator writes [`results/learning_curve.csv`](results/learning_curve.csv). The plotter writes [`assets/training_loss.png`](assets/training_loss.png) and [`assets/success_rate_curve.png`](assets/success_rate_curve.png). After selecting the best checkpoint, record one rollout with `lerobot-eval --eval.recording=true`, copy its MP4 to `assets/videos/`, update the results table above, and commit/push.
+The evaluator writes [`results/learning_curve.csv`](results/learning_curve.csv). The plotter writes [`assets/training_loss.png`](assets/training_loss.png) and [`assets/success_rate_curve.png`](assets/success_rate_curve.png). The checked-in best-checkpoint rollout is [`assets/videos/act_long_best_pusht.mp4`](assets/videos/act_long_best_pusht.mp4).
 
 ## Project layout
 

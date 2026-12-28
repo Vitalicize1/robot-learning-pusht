@@ -2,7 +2,7 @@
   "environment": "PushT-v0",
   "episodes": 10,
   "seeds": "1000-1009",
-  "device": "mps for ACT training/eval; CPU for pretrained Diffusion eval because MPS was unavailable in that process",
+  "device": "ACT trained on MPS; evaluations ran on CPU in the current runtime",
   "pretrained_diffusion": {
     "policy": "lerobot/diffusion_pusht",
     "diffusion_inference_steps": 10,
@@ -18,6 +18,19 @@
     "successes": 0,
     "avg_sum_reward": 6.635187435150146,
     "final_loss": 4.253
+  },
+  "long_act": {
+    "policy": "ACT",
+    "steps": 15000,
+    "checkpoint": "outputs/train/act_pusht_long/checkpoints/015000/pretrained_model",
+    "training_device": "mps",
+    "evaluation_device": "cpu",
+    "episodes": 50,
+    "seeds": "1000-1049",
+    "success_rate_percent": 2.0,
+    "successes": 1,
+    "avg_sum_reward": 27.628015593886374,
+    "selection_note": "Tie on success rate with 13000 steps; selected by higher average reward"
   }
 }
 

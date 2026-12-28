@@ -2,7 +2,8 @@
 .venv-py311/
 vendor/
 outputs/
-results/
+results/*
+!results/learning_curve.csv
 logs/
 timing_50.log
 outputs/timing_act_50/

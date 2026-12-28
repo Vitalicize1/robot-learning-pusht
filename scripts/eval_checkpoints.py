@@ -29,6 +29,8 @@ def main() -> None:
     env["PYTHONPATH"] = str(root / "vendor/lerobot/src") + os.pathsep + env.get("PYTHONPATH", "")
 
     for checkpoint in checkpoints:
+        if not checkpoint.parent.name.isdigit():
+            continue
         step = int(checkpoint.parent.name)
         eval_dir = results_path.parent / "checkpoint_evals" / checkpoint.parent.name
         eval_dir.mkdir(parents=True, exist_ok=True)

@@ -75,6 +75,35 @@ The short ACT result is a sanity-check baseline, not a converged policy. Its los
 
 Open [`notebooks/train_pusht_colab.ipynb`](notebooks/train_pusht_colab.ipynb) in Colab, select a free GPU runtime, and run the cells. It installs current LeRobot, trains ACT for 5,000 steps, saves checkpoints, and evaluates the final checkpoint on PushT.
 
+## Long ACT run
+
+A 50-step MPS timing test took 21.4 seconds including startup; steady-state throughput was about 9.8 steps/second. The selected 20,000-step run is therefore estimated at roughly 35–45 minutes, with checkpoints every 1,000 steps. `train_long.sh` uses MPS when available, falls back to CPU at 5,000 steps if MPS fails, resumes from the latest checkpoint, and uses `caffeinate` in background mode.
+
+Start it safely in a Terminal window:
+
+```bash
+./scripts/train_long.sh --background
+```
+
+Check progress:
+
+```bash
+tail -f logs/act_long_training.log
+find outputs/train/act_pusht_long/checkpoints -maxdepth 1 -type d | sort | tail
+```
+
+After training finishes, evaluate all saved checkpoints on the fixed 50 seeds (1000–1049), then make both charts:
+
+```bash
+PYTHONPATH="$(pwd)/vendor/lerobot/src:${PYTHONPATH:-}" \
+.venv/bin/python scripts/eval_checkpoints.py --episodes 50
+
+PYTHONPATH="$(pwd)/vendor/lerobot/src:${PYTHONPATH:-}" \
+.venv/bin/python scripts/plot_results.py
+```
+
+The evaluator writes [`results/learning_curve.csv`](results/learning_curve.csv). The plotter writes [`assets/training_loss.png`](assets/training_loss.png) and [`assets/success_rate_curve.png`](assets/success_rate_curve.png). After selecting the best checkpoint, record one rollout with `lerobot-eval --eval.recording=true`, copy its MP4 to `assets/videos/`, update the results table above, and commit/push.
+
 ## Project layout
 
 ```text

@@ -3,6 +3,9 @@
 vendor/
 outputs/
 results/
+logs/
+timing_50.log
+outputs/timing_act_50/
 act_eval.log
 data/
 __pycache__/

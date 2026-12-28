@@ -12,7 +12,7 @@ TOTAL_STEPS="${TOTAL_STEPS:-40000}"
 BATCH_SIZE="${BATCH_SIZE:-32}"
 WANDB_STOP_FILE="$LOG_DIR/act_overnight_wandb.stop"
 
-mkdir -p "$LOG_DIR" "$OUTPUT_DIR"
+mkdir -p "$LOG_DIR"
 
 if [[ "${1:-}" == "--background" ]]; then
   shift

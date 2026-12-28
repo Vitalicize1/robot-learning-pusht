@@ -25,6 +25,7 @@ def main() -> None:
     results_path = Path(args.results)
     results_path.parent.mkdir(parents=True, exist_ok=True)
     rows = []
+    wandb_run = _maybe_start_wandb(args)
     env = os.environ.copy()
     env["PYTHONPATH"] = str(root / "vendor/lerobot/src") + os.pathsep + env.get("PYTHONPATH", "")
 
@@ -62,12 +63,38 @@ def main() -> None:
                 "device": device,
             }
         )
+        if wandb_run is not None:
+            wandb_run.log(
+                {
+                    "eval/success_rate_percent": overall["pc_success"],
+                    "eval/avg_sum_reward": overall["avg_sum_reward"],
+                    "eval/n_episodes": overall["n_episodes"],
+                },
+                step=step,
+            )
 
     with results_path.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=rows[0].keys())
         writer.writeheader()
         writer.writerows(rows)
     print(f"Wrote {len(rows)} rows to {results_path}")
+    if wandb_run is not None:
+        wandb_run.finish()
+
+
+def _maybe_start_wandb(args):
+    if not os.environ.get("WANDB_API_KEY"):
+        return None
+    try:
+        import wandb
+    except ImportError:
+        print("WANDB_API_KEY is set but wandb is not installed; keeping evaluation local.")
+        return None
+    return wandb.init(
+        project=os.environ.get("WANDB_PROJECT", "robot-learning-pusht"),
+        name=os.environ.get("WANDB_RUN_NAME", "act_overnight_eval"),
+        config={"episodes": args.episodes, "device": args.device},
+    )
 
 
 def _mps_available(root: Path) -> bool:

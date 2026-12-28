@@ -135,6 +135,39 @@ PYTHONPATH="$(pwd)/vendor/lerobot/src:${PYTHONPATH:-}" \
 
 The evaluator writes [`results/learning_curve.csv`](results/learning_curve.csv). The plotter writes [`assets/training_loss.png`](assets/training_loss.png) and [`assets/success_rate_curve.png`](assets/success_rate_curve.png). The checked-in best-checkpoint rollout is [`assets/videos/act_long_best_pusht.mp4`](assets/videos/act_long_best_pusht.mp4).
 
+## Next experiments
+
+### Track A: overnight ACT on MPS
+
+The 20-step probe passed at `batch_size=32` on MPS, so the overnight script uses batch 32, temporal ensembling (`coeff=0.01`, `n_action_steps=1`), and a conservative 40,000-step target. At the measured warm-up rate this is approximately an eight-hour run; checkpoints are saved every 2,000 steps and the script resumes from the latest checkpoint after interruption. It uses the local log by default. If `WANDB_API_KEY` is exported and the W&B client is installed, it mirrors training loss to W&B; `eval_checkpoints.py` mirrors checkpoint reward metrics when the same key is present.
+
+Start and monitor it:
+
+```bash
+./scripts/train_overnight.sh --background
+tail -f logs/act_overnight_training.log
+find outputs/train/act_pusht_overnight/checkpoints -maxdepth 1 -type d | sort | tail
+```
+
+In the morning, evaluate the same 50 seeds and make plots:
+
+```bash
+PYTHONPATH="$(pwd)/vendor/lerobot/src:${PYTHONPATH:-}" \
+.venv/bin/python scripts/eval_checkpoints.py \
+  --checkpoints outputs/train/act_pusht_overnight/checkpoints \
+  --results results/act_overnight_learning_curve.csv \
+  --episodes 50
+
+PYTHONPATH="$(pwd)/vendor/lerobot/src:${PYTHONPATH:-}" \
+.venv/bin/python scripts/plot_results.py \
+  --loss-log logs/act_overnight_training.log \
+  --results results/act_overnight_learning_curve.csv
+```
+
+### Track B: Diffusion Policy on a free Colab GPU
+
+Open [`notebooks/train_diffusion_colab.ipynb`](notebooks/train_diffusion_colab.ipynb) in Colab. Click **Runtime → Change runtime type → T4 GPU** (or the free GPU offered), click **Save**, then run the cells from top to bottom. The first cell mounts Drive and asks for authorization; the install cell clones current LeRobot; the training cell writes `/My Drive/robot-learning-pusht/diffusion_runs` and automatically resumes its latest 5,000-step checkpoint; the final cell evaluates seeds 1000–1049 and downloads `diffusion_eval.csv`. The notebook recommends 10,000–20,000 steps per Colab session, with a rough T4 throughput estimate of 2,000–5,000 steps/hour.
+
 ## Project layout
 
 ```text

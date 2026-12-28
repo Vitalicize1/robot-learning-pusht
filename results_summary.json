@@ -1,0 +1,23 @@
+{
+  "environment": "PushT-v0",
+  "episodes": 10,
+  "seeds": "1000-1009",
+  "device": "mps for ACT training/eval; CPU for pretrained Diffusion eval because MPS was unavailable in that process",
+  "pretrained_diffusion": {
+    "policy": "lerobot/diffusion_pusht",
+    "diffusion_inference_steps": 10,
+    "success_rate_percent": 80.0,
+    "successes": 8,
+    "avg_sum_reward": 78.77370719909668
+  },
+  "short_act": {
+    "policy": "ACT",
+    "steps": 100,
+    "checkpoint": "outputs/train/act_pusht_short/checkpoints/000100/pretrained_model",
+    "success_rate_percent": 0.0,
+    "successes": 0,
+    "avg_sum_reward": 6.635187435150146,
+    "final_loss": 4.253
+  }
+}
+

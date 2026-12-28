@@ -1,0 +1,11 @@
+.venv/
+.venv-py311/
+vendor/
+outputs/
+results/
+act_eval.log
+data/
+__pycache__/
+.DS_Store
+.ipynb_checkpoints/
+

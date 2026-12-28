@@ -1,0 +1,232 @@
+W1227 20:32:04.805000 29241 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+objc[29241]: Class AVFFrameReceiver is implemented in both /Users/vittalvenna/Documents/ChatGPT/robot learning/robot-learning-pusht/.venv/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x11e4203a8) and /Users/vittalvenna/Documents/ChatGPT/robot learning/robot-learning-pusht/.venv/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x142a6c3a8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[29241]: Class AVFAudioReceiver is implemented in both /Users/vittalvenna/Documents/ChatGPT/robot learning/robot-learning-pusht/.venv/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x11e4203f8) and /Users/vittalvenna/Documents/ChatGPT/robot learning/robot-learning-pusht/.venv/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x142a6c3f8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+WARNING:lerobot.utils.import_utils:TorchCodec could not load the FFmpeg libraries.
+'torchcodec' is installed but cannot decode videos (see the error above). Falling back to 'pyav' as a default decoder.
+WARNING:lerobot.utils.import_utils:TorchCodec could not load the FFmpeg libraries.
+'torchcodec' is installed but cannot decode videos (see the error above). Falling back to 'pyav' as a default decoder.
+INFO 2026-12-27 20:32:06 ot_train.py:558 {'accelerator': {'activation_checkpointing': {'mode': <ActivationCheckpointingMode.NONE: 'none'>},
+                 'compile': {'backend': 'inductor',
+                             'enabled': False,
+                             'mode': None,
+                             'regional': True},
+                 'ddp': {'find_unused_parameters': True,
+                         'gradient_as_bucket_view': False,
+                         'static_graph': False},
+                 'fsdp': {'cpu_offload': False,
+                          'ignored_modules': None,
+                          'min_num_params': None,
+                          'mixed_precision_policy': {'cast_forward_inputs': True,
+                                                     'output_dtype': None,
+                                                     'param_dtype': None,
+                                                     'reduce_dtype': None},
+                          'reshard_after_forward': True,
+                          'wrap_modules': None},
+                 'grad_scaler': {'backoff_factor': 0.5,
+                                 'growth_factor': 2.0,
+                                 'growth_interval': 2000,
+                                 'init_scale': 65536.0},
+                 'gradient_accumulation': {'steps': 1,
+                                           'sync_each_batch': False},
+                 'init_process_group': {'backend': 'nccl',
+                                        'init_method': None,
+                                        'timeout': None},
+                 'mixed_precision': 'no'},
+ 'batch_size': 4,
+ 'checkpoint_format': <CheckpointFormat.SAFETENSORS: 'safetensors'>,
+ 'checkpoint_path': None,
+ 'cudnn_deterministic': False,
+ 'dataloader_multiprocessing_context': 'spawn',
+ 'dataset': {'depth_output_unit': 'mm',
+             'episodes': None,
+             'eval_split': 0.0,
+             'exclude_episodes': None,
+             'image_transforms': {'backend': 'dataloader',
+                                  'enable': False,
+                                  'gpu_chunk_size': 32,
+                                  'gpu_compile': True,
+                                  'max_num_transforms': 3,
+                                  'random_order': False,
+                                  'tfs': {'affine': {'kwargs': {'degrees': [-5.0,
+                                                                            5.0],
+                                                                'translate': [0.05,
+                                                                              0.05]},
+                                                     'type': 'RandomAffine',
+                                                     'weight': 1.0},
+                                          'brightness': {'kwargs': {'brightness': [0.8,
+                                                                                   1.2]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'contrast': {'kwargs': {'contrast': [0.8,
+                                                                               1.2]},
+                                                       'type': 'ColorJitter',
+                                                       'weight': 1.0},
+                                          'hue': {'kwargs': {'hue': [-0.05,
+                                                                     0.05]},
+                                                  'type': 'ColorJitter',
+                                                  'weight': 1.0},
+                                          'saturation': {'kwargs': {'saturation': [0.5,
+                                                                                   1.5]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'sharpness': {'kwargs': {'sharpness': [0.5,
+                                                                                 1.5]},
+                                                        'type': 'SharpnessJitter',
+                                                        'weight': 1.0}}},
+             'repo_id': 'lerobot/pusht',
+             'repo_type': 'dataset',
+             'return_uint8': False,
+             'revision': None,
+             'root': None,
+             'storage_options': None,
+             'streaming': False,
+             'streaming_byte_budget_gb': 8.0,
+             'streaming_decode_threads': 2,
+             'streaming_decoded_queue_size': 8,
+             'streaming_episode_pool_size': None,
+             'streaming_native_http_connections': None,
+             'streaming_native_http_subranges': 1,
+             'streaming_prefetch_episodes': 8,
+             'streaming_sampling_strategy': <StreamingSamplingStrategy.REMAINING: 'remaining'>,
+             'streaming_sidecar_lock_timeout_s': 1800,
+             'subfolder': None,
+             'use_imagenet_stats': True,
+             'video_backend': 'pyav',
+             'video_decoder_cache_size': None},
+ 'ema': None,
+ 'env': None,
+ 'env_eval_freq': 20000,
+ 'eval': {'batch_size': 7,
+          'max_episode_steps': None,
+          'n_episodes': 50,
+          'recording': False,
+          'recording_private': False,
+          'recording_repo_id': None,
+          'use_async_envs': True},
+ 'eval_steps': 0,
+ 'job': {'detach': False,
+         'image': 'cr.hf.co/lerobot/lerobot-images:latest-gpu',
+         'tags': [],
+         'target': None,
+         'timeout': '2d'},
+ 'job_name': 'act_pusht_short',
+ 'log_freq': 10,
+ 'max_eval_samples': 0,
+ 'num_workers': 4,
+ 'optimizer': {'betas': [0.9, 0.999],
+               'eps': 1e-08,
+               'fused': None,
+               'grad_clip_norm': 10.0,
+               'lr': 1e-05,
+               'type': 'adamw',
+               'weight_decay': 0.0001},
+ 'output_dir': 'outputs/train/act_pusht_short',
+ 'parallelism': {'cfg_parallel': 1,
+                 'context_parallel': {'ring_degree': 1, 'ulysses_degree': 1},
+                 'dp_replicate': 1,
+                 'dp_shard': 1},
+ 'peft': None,
+ 'persistent_workers': True,
+ 'policy': {'chunk_size': 100,
+            'device': 'mps',
+            'dim_feedforward': 3200,
+            'dim_model': 512,
+            'dropout': 0.1,
+            'dtype': None,
+            'feedforward_activation': 'relu',
+            'input_features': {},
+            'kl_weight': 10.0,
+            'latent_dim': 32,
+            'license': None,
+            'n_action_steps': 100,
+            'n_decoder_layers': 1,
+            'n_encoder_layers': 4,
+            'n_heads': 8,
+            'n_obs_steps': 1,
+            'n_vae_encoder_layers': 4,
+            'normalization_mapping': {'ACTION': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'STATE': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'VISUAL': <NormalizationMode.MEAN_STD: 'MEAN_STD'>},
+            'optimizer_fused': None,
+            'optimizer_lr': 1e-05,
+            'optimizer_lr_backbone': 1e-05,
+            'optimizer_weight_decay': 0.0001,
+            'output_features': {},
+            'pre_norm': False,
+            'pretrained_backbone_weights': 'ResNet18_Weights.IMAGENET1K_V1',
+            'pretrained_path': None,
+            'pretrained_revision': None,
+            'private': None,
+            'push_to_hub': False,
+            'replace_final_stride_with_dilation': False,
+            'repo_id': None,
+            'tags': None,
+            'temporal_ensemble_coeff': None,
+            'trust_remote_code': False,
+            'type': 'act',
+            'use_amp': False,
+            'use_peft': False,
+            'use_vae': True,
+            'vision_backbone': 'resnet18'},
+ 'prefetch_factor': 4,
+ 'rename_map': {},
+ 'resume': False,
+ 'reward_model': None,
+ 'sample_weighting': None,
+ 'save_checkpoint': True,
+ 'save_checkpoint_to_hub': False,
+ 'save_freq': 100,
+ 'scheduler': None,
+ 'seed': 1000,
+ 'steps': 100,
+ 'tf32': True,
+ 'tolerance_s': 0.0001,
+ 'trackio': {'capture_console': True,
+             'disable_artifact': True,
+             'enable': False,
+             'private': None,
+             'project': 'lerobot',
+             'push_to_hub': True,
+             'resume': None,
+             'run_name': None,
+             'space_id': None},
+ 'use_policy_training_preset': True}
+INFO 2026-12-27 20:32:06 ot_train.py:577 Creating dataset
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 2209.56it/s]
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 4028.14it/s]
+INFO 2026-12-27 20:32:07 ot_train.py:616 Creating policy
+INFO 2026-12-27 20:32:07 ot_train.py:711 Creating optimizer and scheduler
+INFO 2026-12-27 20:32:07 ot_train.py:777 Output dir: outputs/train/act_pusht_short
+INFO 2026-12-27 20:32:07 ot_train.py:784 cfg.steps=100 (100)
+INFO 2026-12-27 20:32:07 ot_train.py:785 dataset.num_frames=25650 (26K)
+INFO 2026-12-27 20:32:07 ot_train.py:786 dataset.num_episodes=206
+INFO 2026-12-27 20:32:07 ot_train.py:787 Effective batch size: 4 x 1 dp workers x 1 grad accum = 4 (topology: dp_replicate=1, dp_shard=1)
+INFO 2026-12-27 20:32:07 ot_train.py:792 num_learnable_params=51588994 (52M)
+INFO 2026-12-27 20:32:07 ot_train.py:793 num_total_params=51588994 (52M)
+Training:   0%|          | 0/100 [00:00<?, ?step/s]INFO 2026-12-27 20:32:07 ot_train.py:841 Start offline training on a fixed dataset, with effective batch size: 4
+W1227 20:32:10.929000 29245 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1227 20:32:10.929000 29247 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1227 20:32:10.958000 29246 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1227 20:32:10.959000 29248 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+objc[29246]: Class AVFFrameReceiver is implemented in both /Users/vittalvenna/Documents/ChatGPT/robot learning/robot-learning-pusht/.venv/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x114f6c3a8) and /Users/vittalvenna/Documents/ChatGPT/robot learning/robot-learning-pusht/.venv/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x1298a83a8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[29246]: Class AVFAudioReceiver is implemented in both /Users/vittalvenna/Documents/ChatGPT/robot learning/robot-learning-pusht/.venv/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x114f6c3f8) and /Users/vittalvenna/Documents/ChatGPT/robot learning/robot-learning-pusht/.venv/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x1298a83f8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[29247]: Class AVFFrameReceiver is implemented in both /Users/vittalvenna/Documents/ChatGPT/robot learning/robot-learning-pusht/.venv/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x1130783a8) and /Users/vittalvenna/Documents/ChatGPT/robot learning/robot-learning-pusht/.venv/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x141b4c3a8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[29247]: Class AVFAudioReceiver is implemented in both /Users/vittalvenna/Documents/ChatGPT/robot learning/robot-learning-pusht/.venv/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x1130783f8) and /Users/vittalvenna/Documents/ChatGPT/robot learning/robot-learning-pusht/.venv/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x141b4c3f8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[29245]: Class AVFFrameReceiver is implemented in both /Users/vittalvenna/Documents/ChatGPT/robot learning/robot-learning-pusht/.venv/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x1123c03a8) and /Users/vittalvenna/Documents/ChatGPT/robot learning/robot-learning-pusht/.venv/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x1272183a8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[29245]: Class AVFAudioReceiver is implemented in both /Users/vittalvenna/Documents/ChatGPT/robot learning/robot-learning-pusht/.venv/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x1123c03f8) and /Users/vittalvenna/Documents/ChatGPT/robot learning/robot-learning-pusht/.venv/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x1272183f8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[29248]: Class AVFFrameReceiver is implemented in both /Users/vittalvenna/Documents/ChatGPT/robot learning/robot-learning-pusht/.venv/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x110c303a8) and /Users/vittalvenna/Documents/ChatGPT/robot learning/robot-learning-pusht/.venv/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x13f0d83a8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[29248]: Class AVFAudioReceiver is implemented in both /Users/vittalvenna/Documents/ChatGPT/robot learning/robot-learning-pusht/.venv/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x110c303f8) and /Users/vittalvenna/Documents/ChatGPT/robot learning/robot-learning-pusht/.venv/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x13f0d83f8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Training:   1%|          | 1/100 [00:06<11:07,  6.74s/step]Training:   2%|▏         | 2/100 [00:06<04:37,  2.84s/step]Training:   4%|▍         | 4/100 [00:07<01:47,  1.12s/step]Training:   6%|▌         | 6/100 [00:07<00:59,  1.57step/s]Training:   7%|▋         | 7/100 [00:07<00:46,  1.98step/s]Training:   8%|▊         | 8/100 [00:07<00:36,  2.51step/s]Training:   9%|▉         | 9/100 [00:07<00:28,  3.15step/s]Training:  10%|█         | 10/100 [00:07<00:23,  3.86step/s]INFO 2026-12-27 20:32:15 ot_train.py:887 step:10 smpl:40 ep:0 epch:0.00 loss:43.930 grdn:793.933 lr:1.0e-05 data_s:0.603 prep_s:0.025 updt_s:0.139 step_s:0.767 smp/s:5 l1_loss:0.837 kld_loss:4.309
+Training:  11%|█         | 11/100 [00:07<00:19,  4.64step/s]Training:  12%|█▏        | 12/100 [00:07<00:16,  5.44step/s]Training:  13%|█▎        | 13/100 [00:07<00:13,  6.25step/s]Training:  14%|█▍        | 14/100 [00:08<00:12,  7.01step/s]Training:  15%|█▌        | 15/100 [00:08<00:11,  7.67step/s]Training:  16%|█▌        | 16/100 [00:08<00:10,  8.15step/s]Training:  17%|█▋        | 17/100 [00:08<00:09,  8.48step/s]Training:  18%|█▊        | 18/100 [00:08<00:09,  8.75step/s]Training:  19%|█▉        | 19/100 [00:08<00:09,  8.81step/s]Training:  20%|██        | 20/100 [00:08<00:08,  9.01step/s]INFO 2026-12-27 20:32:16 ot_train.py:887 step:20 smpl:80 ep:1 epch:0.00 loss:12.433 grdn:356.428 lr:1.0e-05 data_s:0.003 prep_s:0.000 updt_s:0.102 step_s:0.105 smp/s:38 l1_loss:0.757 kld_loss:1.168
+Training:  21%|██        | 21/100 [00:08<00:08,  9.13step/s]Training:  22%|██▏       | 22/100 [00:08<00:08,  9.14step/s]Training:  23%|██▎       | 23/100 [00:09<00:08,  9.06step/s]Training:  24%|██▍       | 24/100 [00:09<00:08,  9.16step/s]Training:  25%|██▌       | 25/100 [00:09<00:08,  9.25step/s]Training:  26%|██▌       | 26/100 [00:09<00:07,  9.37step/s]Training:  27%|██▋       | 27/100 [00:09<00:07,  9.34step/s]Training:  28%|██▊       | 28/100 [00:09<00:07,  9.30step/s]Training:  29%|██▉       | 29/100 [00:09<00:07,  9.48step/s]Training:  30%|███       | 30/100 [00:09<00:07,  9.49step/s]INFO 2026-12-27 20:32:17 ot_train.py:887 step:30 smpl:120 ep:1 epch:0.00 loss:7.947 grdn:276.696 lr:1.0e-05 data_s:0.003 prep_s:0.000 updt_s:0.103 step_s:0.106 smp/s:38 l1_loss:0.718 kld_loss:0.723
+Training:  31%|███       | 31/100 [00:09<00:07,  9.46step/s]Training:  32%|███▏      | 32/100 [00:10<00:07,  9.39step/s]Training:  33%|███▎      | 33/100 [00:10<00:07,  9.35step/s]Training:  34%|███▍      | 34/100 [00:10<00:07,  9.41step/s]Training:  35%|███▌      | 35/100 [00:10<00:06,  9.37step/s]Training:  36%|███▌      | 36/100 [00:10<00:06,  9.36step/s]Training:  37%|███▋      | 37/100 [00:10<00:06,  9.31step/s]Training:  38%|███▊      | 38/100 [00:10<00:06,  9.18step/s]Training:  39%|███▉      | 39/100 [00:10<00:06,  9.23step/s]Training:  40%|████      | 40/100 [00:10<00:06,  9.13step/s]INFO 2026-12-27 20:32:18 ot_train.py:887 step:40 smpl:160 ep:1 epch:0.01 loss:6.775 grdn:229.578 lr:1.0e-05 data_s:0.003 prep_s:0.000 updt_s:0.105 step_s:0.108 smp/s:37 l1_loss:0.634 kld_loss:0.614
+Training:  41%|████      | 41/100 [00:10<00:06,  9.04step/s]Training:  42%|████▏     | 42/100 [00:11<00:06,  8.83step/s]Training:  43%|████▎     | 43/100 [00:11<00:06,  8.69step/s]Training:  44%|████▍     | 44/100 [00:11<00:06,  8.65step/s]Training:  45%|████▌     | 45/100 [00:11<00:06,  8.52step/s]Training:  46%|████▌     | 46/100 [00:11<00:06,  8.45step/s]Training:  47%|████▋     | 47/100 [00:11<00:06,  8.22step/s]Training:  48%|████▊     | 48/100 [00:11<00:06,  8.33step/s]Training:  49%|████▉     | 49/100 [00:11<00:06,  8.25step/s]Training:  50%|█████     | 50/100 [00:12<00:06,  7.48step/s]INFO 2026-12-27 20:32:19 ot_train.py:887 step:50 smpl:200 ep:2 epch:0.01 loss:6.534 grdn:238.250 lr:1.0e-05 data_s:0.003 prep_s:0.000 updt_s:0.120 step_s:0.124 smp/s:32 l1_loss:0.646 kld_loss:0.589
+Training:  51%|█████     | 51/100 [00:12<00:06,  7.07step/s]Training:  52%|█████▏    | 52/100 [00:12<00:06,  6.98step/s]Training:  53%|█████▎    | 53/100 [00:12<00:06,  6.90step/s]Training:  54%|█████▍    | 54/100 [00:12<00:07,  6.55step/s]Training:  55%|█████▌    | 55/100 [00:12<00:06,  6.82step/s]Training:  56%|█████▌    | 56/100 [00:12<00:06,  7.19step/s]Training:  57%|█████▋    | 57/100 [00:13<00:05,  7.47step/s]Training:  58%|█████▊    | 58/100 [00:13<00:05,  7.77step/s]Training:  59%|█████▉    | 59/100 [00:13<00:05,  8.00step/s]Training:  60%|██████    | 60/100 [00:13<00:04,  8.15step/s]INFO 2026-12-27 20:32:21 ot_train.py:887 step:60 smpl:240 ep:2 epch:0.01 loss:5.355 grdn:197.275 lr:1.0e-05 data_s:0.006 prep_s:0.000 updt_s:0.128 step_s:0.135 smp/s:30 l1_loss:0.613 kld_loss:0.474
+Training:  61%|██████    | 61/100 [00:13<00:04,  8.34step/s]Training:  62%|██████▏   | 62/100 [00:13<00:04,  8.54step/s]Training:  63%|██████▎   | 63/100 [00:13<00:04,  8.74step/s]Training:  64%|██████▍   | 64/100 [00:13<00:04,  8.89step/s]Training:  65%|██████▌   | 65/100 [00:14<00:03,  8.89step/s]Training:  66%|██████▌   | 66/100 [00:14<00:03,  8.88step/s]Training:  67%|██████▋   | 67/100 [00:14<00:03,  8.80step/s]Training:  68%|██████▊   | 68/100 [00:14<00:03,  8.66step/s]Training:  69%|██████▉   | 69/100 [00:14<00:03,  8.76step/s]Training:  70%|███████   | 70/100 [00:14<00:03,  8.87step/s]INFO 2026-12-27 20:32:22 ot_train.py:887 step:70 smpl:280 ep:2 epch:0.01 loss:5.642 grdn:204.904 lr:1.0e-05 data_s:0.003 prep_s:0.000 updt_s:0.109 step_s:0.112 smp/s:36 l1_loss:0.622 kld_loss:0.502
+Training:  71%|███████   | 71/100 [00:14<00:03,  8.73step/s]Training:  72%|███████▏  | 72/100 [00:14<00:03,  8.82step/s]Training:  73%|███████▎  | 73/100 [00:14<00:03,  8.93step/s]Training:  74%|███████▍  | 74/100 [00:15<00:02,  8.88step/s]Training:  75%|███████▌  | 75/100 [00:15<00:02,  8.68step/s]Training:  76%|███████▌  | 76/100 [00:15<00:02,  8.72step/s]Training:  77%|███████▋  | 77/100 [00:15<00:02,  8.82step/s]Training:  78%|███████▊  | 78/100 [00:15<00:02,  8.87step/s]Training:  79%|███████▉  | 79/100 [00:15<00:02,  8.95step/s]Training:  80%|████████  | 80/100 [00:15<00:02,  9.09step/s]INFO 2026-12-27 20:32:23 ot_train.py:887 step:80 smpl:320 ep:3 epch:0.01 loss:4.981 grdn:179.880 lr:1.0e-05 data_s:0.003 prep_s:0.000 updt_s:0.109 step_s:0.112 smp/s:36 l1_loss:0.675 kld_loss:0.431
+Training:  81%|████████  | 81/100 [00:15<00:02,  9.23step/s]Training:  82%|████████▏ | 82/100 [00:15<00:01,  9.20step/s]Training:  83%|████████▎ | 83/100 [00:16<00:01,  9.32step/s]Training:  84%|████████▍ | 84/100 [00:16<00:01,  9.26step/s]Training:  85%|████████▌ | 85/100 [00:16<00:01,  9.14step/s]Training:  86%|████████▌ | 86/100 [00:16<00:01,  9.06step/s]Training:  87%|████████▋ | 87/100 [00:16<00:01,  9.01step/s]Training:  88%|████████▊ | 88/100 [00:16<00:01,  9.14step/s]Training:  89%|████████▉ | 89/100 [00:16<00:01,  9.32step/s]Training:  90%|█████████ | 90/100 [00:16<00:01,  9.35step/s]INFO 2026-12-27 20:32:24 ot_train.py:887 step:90 smpl:360 ep:3 epch:0.01 loss:4.983 grdn:173.521 lr:1.0e-05 data_s:0.003 prep_s:0.000 updt_s:0.105 step_s:0.108 smp/s:37 l1_loss:0.617 kld_loss:0.437
+Training:  91%|█████████ | 91/100 [00:16<00:00,  9.36step/s]Training:  92%|█████████▏| 92/100 [00:16<00:00,  9.45step/s]Training:  93%|█████████▎| 93/100 [00:17<00:00,  9.47step/s]Training:  94%|█████████▍| 94/100 [00:17<00:00,  9.51step/s]Training:  95%|█████████▌| 95/100 [00:17<00:00,  9.61step/s]Training:  96%|█████████▌| 96/100 [00:17<00:00,  9.44step/s]Training:  97%|█████████▋| 97/100 [00:17<00:00,  9.51step/s]Training:  98%|█████████▊| 98/100 [00:17<00:00,  9.61step/s]Training:  99%|█████████▉| 99/100 [00:17<00:00,  9.69step/s]INFO 2026-12-27 20:32:25 ot_train.py:887 step:100 smpl:400 ep:3 epch:0.02 loss:4.253 grdn:169.228 lr:1.0e-05 data_s:0.003 prep_s:0.000 updt_s:0.101 step_s:0.104 smp/s:39 l1_loss:0.532 kld_loss:0.372
+INFO 2026-12-27 20:32:25 ot_train.py:929 Checkpoint policy after step 100
+INFO 2026-12-27 20:32:25 n/_torch.py:299 Model weights successfully saved to outputs/train/act_pusht_short/checkpoints/000100/pretrained_model!
+Training: 100%|██████████| 100/100 [00:18<00:00,  5.53step/s]
+INFO 2026-12-27 20:32:25 t_train.py:1019 End of training

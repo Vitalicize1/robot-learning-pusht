@@ -2,6 +2,22 @@
 
 This project trains and evaluates an imitation-learning policy in the LeRobot PushT simulator on an Apple Silicon Mac.
 
+## 30-second summary
+
+I built a reproducible LeRobot PushT portfolio project comparing ACT imitation learning with a pretrained Diffusion policy. The pretrained Diffusion policy reached 80% success (8/10), while my 15,000-step ACT run reached 2% (1/50) but improved average reward from 6.64 at 100 steps to 27.63. Failure videos showed ACT usually moved toward the T but struggled with long-horizon correction and final rotation, so I tested temporal ensembling, chunk size, and batch size rather than overstating the result. Two follow-up tracks are in progress: a larger-batch ACT run on MPS and a from-scratch Diffusion run on a free Colab GPU.
+
+| Experiment | Status | Success | Average reward |
+|---|---|---:|---:|
+| Pretrained `lerobot/diffusion_pusht` | complete | **80% (8/10)** | 78.77 |
+| ACT baseline | complete · 100 steps | **0% (0/10)** | 6.64 |
+| ACT long run | complete · 15,000 steps | **2% (1/50)** | 27.63 |
+| ACT overnight, batch 32 + temporal ensemble | **in progress** · fill in tomorrow | — | — |
+| Diffusion from scratch on Colab | **in progress** · fill in tomorrow | — | — |
+
+![PushT success curve](assets/success_rate_curve.png)
+
+[Watch the matched ACT vs. Diffusion failure analysis](assets/failure_analysis_side_by_side.mp4).
+
 Imitation learning trains a policy to copy actions from demonstrations instead of discovering behavior from trial-and-error rewards. Given observations such as images and robot state, the policy learns to predict the demonstrated action sequence.
 
 ## Setup
